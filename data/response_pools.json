@@ -1,0 +1,190 @@
+{
+  "_description": "Yanıt havuzu: Her intent ve bağlam kombinasyonu için çoklu yanıt varyantları. ResponseGenerator rastgele seçim + bağlam değişkeni doldurma ile doğal yanıtlar üretir.",
+
+  "greetings": {
+    "morning": [
+      "Günaydın! Size nasıl yardımcı olabilirim?",
+      "Günaydın, hoş geldiniz. Bugün hangi konuda destek alabilirim?",
+      "Günaydın! Müşteri hizmetlerine hoş geldiniz, sizi dinliyorum."
+    ],
+    "afternoon": [
+      "İyi günler! Size nasıl yardımcı olabilirim?",
+      "Merhaba, iyi günler. Hangi konuda destek istersiniz?",
+      "İyi günler! Müşteri hizmetlerine hoş geldiniz."
+    ],
+    "evening": [
+      "İyi akşamlar! Size nasıl yardımcı olabilirim?",
+      "İyi akşamlar, hoş geldiniz. Sizi dinliyorum.",
+      "Merhaba, iyi akşamlar! Hangi konuda yardımcı olabilirim?"
+    ],
+    "default": [
+      "Merhaba! Size nasıl yardımcı olabilirim?",
+      "Hoş geldiniz! Hangi konuda destek almak istersiniz?",
+      "Merhaba! Müşteri hizmetlerine hoş geldiniz, sizi dinliyorum."
+    ]
+  },
+
+  "farewells": [
+    "İyi günler dilerim, tekrar bekleriz!",
+    "Size yardımcı olabildiysem ne mutlu. İyi günler!",
+    "Başka bir sorunuz olursa her zaman buradayım. Hoşça kalın!",
+    "Görüşmek üzere, iyi günler dilerim!",
+    "Yardımcı olabildiğime sevindim. Tekrar görüşmek üzere!"
+  ],
+
+  "thanks_responses": [
+    "Rica ederim, yardımcı olabildiysem ne mutlu!",
+    "Ben teşekkür ederim, başka bir konuda da destek isterseniz buradayım.",
+    "Ne demek, her zaman yardımcı olmaktan memnuniyet duyarım.",
+    "Rica ederim! Başka bir sorunuz olursa çekinmeden sorabilirsiniz."
+  ],
+
+  "intent_acknowledgments": {
+    "kargo_teslimat": [
+      "Kargo ve teslimat sürecinizle ilgili durumu anladım.",
+      "Teslimat konusundaki endişenizi anlıyorum.",
+      "Kargonuzla ilgili yaşadığınız durumu not aldım.",
+      "Teslimat süreciyle ilgili talebinizi inceliyorum."
+    ],
+    "iade_iptal": [
+      "İade ve iptal talebinizi değerlendiriyorum.",
+      "Ürün iadesiyle ilgili süreç hakkında bilgi vereyim.",
+      "İade konusundaki taleplerinizi anladım.",
+      "Sipariş iptal ve iade konusunda size yardımcı olayım."
+    ],
+    "odeme_fatura": [
+      "Ödeme ve fatura konusundaki sorununuzu anlıyorum.",
+      "Finansal işlemlerle ilgili endişenizi ciddiye alıyorum.",
+      "Fatura ve ödeme konusundaki durumu inceliyorum.",
+      "Ödeme sürecinizle ilgili talebinizi değerlendiriyorum."
+    ],
+    "sikayet_ariza": [
+      "Yaşadığınız sorundan dolayı özür dilerim, hemen ilgileniyorum.",
+      "Bu durumdan dolayı üzgünüm, sorununuzu çözmek için buradayım.",
+      "Şikayetinizi ciddiye alıyorum ve en kısa sürede çözüm sunacağım.",
+      "Yaşadığınız olumsuz deneyim için özür dileriz, konuyu ele alıyorum."
+    ],
+    "hesap_uyelik": [
+      "Hesap ve üyelik konusundaki talebinizi anladım.",
+      "Hesabınızla ilgili durumu inceliyorum.",
+      "Üyelik ayarlarınızla ilgili size yardımcı olayım.",
+      "Hesap güvenliğiniz bizim için önemli, konuyu değerlendiriyorum."
+    ],
+    "urun_bilgi": [
+      "Ürün bilgisi konusunda size detaylı bilgi verebilirim.",
+      "Merak ettiğiniz ürünle ilgili bilgileri paylaşayım.",
+      "Ürün hakkındaki sorularınızı yanıtlayayım.",
+      "İlgilendiğiniz ürünle ilgili bilgileri aktarayım."
+    ],
+    "kampanya_indirim": [
+      "Kampanya ve indirimlerle ilgili bilgi vereyim.",
+      "Güncel fırsatlar hakkında sizi bilgilendireyim.",
+      "İndirim ve kampanya konusundaki talebinizi anladım.",
+      "Avantajlı fırsatlarımız hakkında detay paylaşayım."
+    ]
+  },
+
+  "solution_followups": {
+    "kargo_takip": [
+      "Sipariş numaranızı paylaşırsanız kargonuzun güncel konumunu kontrol edebilirim.",
+      "Kargo takibi için 6 haneli sipariş numaranıza ihtiyacım var. Paylaşabilir misiniz?",
+      "6 haneli sipariş numaranız ile kargonuzun anlık durumunu sorgulayabilirim."
+    ],
+    "teslimat_suresi": [
+      "Teslimat adresinizin bulunduğu şehri paylaşırsanız tahmini süreyi bildirebilirim.",
+      "Bölgenize göre teslimat süresi değişkenlik gösterebilir. Hangi şehirdesiniz?",
+      "Teslimat süresini hesaplayabilmem için sipariş numaranızı veya şehrinizi iletebilir misiniz?"
+    ],
+    "adres_degisikligi": [
+      "Yeni teslimat adresinizi paylaşırsanız güncelleme talebinizi iletebilirim.",
+      "Adres değişikliği için 6 haneli sipariş numaranızı ve yeni adresinizi iletmeniz yeterli.",
+      "Kargonuz henüz dağıtıma çıkmadıysa adres güncellemesi yapabiliriz. 6 haneli sipariş numaranızı alabilir miyim?"
+    ],
+    "iade_baslat": [
+      "İade sürecini başlatmak için 6 haneli sipariş numaranızı paylaşır mısınız?",
+      "Hangi siparişteki ürünü iade etmek istiyorsunuz? 6 haneli sipariş numaranızla yardımcı olayım.",
+      "İade talebinizi oluşturabilmem için sipariş detaylarınıza ihtiyacım var."
+    ],
+    "siparis_iptal": [
+      "İptal etmek istediğiniz siparişin 6 haneli numarasını paylaşır mısınız?",
+      "6 haneli sipariş numaranız ile iptal durumunuzu kontrol edebilirim.",
+      "Hangi siparişi iptal etmek istediğinizi belirtirseniz hemen işlem yapabilirim."
+    ],
+    "degisim_talebi": [
+      "Değişim yapmak istediğiniz ürünün sipariş numarasını ve tercih ettiğiniz seçeneği paylaşır mısınız?",
+      "Hangi ürünü, hangi seçenekle değiştirmek istiyorsunuz?",
+      "Değişim talebinizi oluşturmam için ürün ve tercihlerinizi paylaşmanız yeterli."
+    ],
+    "fatura_duzenleme": [
+      "Faturanızdaki hatayı ve doğru bilgileri paylaşırsanız düzenleme talebinizi iletebilirim.",
+      "Hangi faturada düzenleme yapılmasını istiyorsunuz? 6 haneli sipariş numaranızı alabilir miyim?",
+      "Fatura düzenleme için gerekli bilgileri paylaşırsanız işlemi başlatabilirim."
+    ],
+    "odeme_sorunu": [
+      "Ödeme sorununuzun detaylarını paylaşırsanız incelemeyi başlatabilirim.",
+      "Hangi tarihte ve hangi tutarda bir sorun yaşadığınızı belirtir misiniz?",
+      "Ödeme probleminizi çözmek için işlem detaylarınıza ihtiyacım var."
+    ],
+    "ariza_bildir": [
+      "Arızalı ürünün modelini ve yaşadığınız sorunu detaylı anlatır mısınız?",
+      "Ürününüzde ne tür bir arıza gözlemliyorsunuz? Detaylar çözüm sürecini hızlandırır.",
+      "Arıza bildiriminizi oluşturmam için ürün bilgisi ve sorunun detayına ihtiyacım var."
+    ],
+    "garanti_sorgula": [
+      "Garanti durumunu kontrol edebilmem için ürünün seri numarasını veya fatura tarihini paylaşır mısınız?",
+      "Ürününüzün garanti kapsamını sorgulamam için satın alma tarihinize ihtiyacım var.",
+      "Seri numarası veya sipariş numarası ile garanti durumunuzu hemen kontrol edebilirim."
+    ],
+    "sifre_sifirlama": [
+      "Hesabınıza kayıtlı e-posta adresini paylaşırsanız şifre sıfırlama bağlantısı gönderebilirim.",
+      "Şifre sıfırlama için kayıtlı e-posta adresinize ihtiyacım var.",
+      "E-posta adresinizi doğrularsak hemen şifre sıfırlama linkini gönderebiliriz."
+    ],
+    "hesap_guncelleme": [
+      "Hangi bilgilerinizi güncellemek istiyorsunuz?",
+      "Ad, e-posta, telefon veya adres bilgilerinizden hangisini değiştirmek istiyorsunuz?",
+      "Güncellemek istediğiniz bilgiyi ve yeni değerini paylaşırsanız hemen işlem yapabilirim."
+    ],
+    "urun_detay": [
+      "Hangi ürün hakkında bilgi almak istiyorsunuz? Ürün adı veya kodunu paylaşabilir misiniz?",
+      "İlgilendiğiniz ürünün adını veya kategorisini belirtirseniz detaylı bilgi sunabilirim.",
+      "Ürün hakkında merak ettiğiniz spesifik bir özellik var mı?"
+    ],
+    "stok_durumu": [
+      "Stok durumunu sorgulamam için ürün adı veya koduna ihtiyacım var.",
+      "Hangi ürünün stok durumunu öğrenmek istiyorsunuz?",
+      "Ürün bilgisini paylaşırsanız stok ve tedarik durumunu kontrol edebilirim."
+    ],
+    "aktif_kampanyalar": [
+      "Şu anda geçerli kampanyalarımızı paylaşayım. Belirli bir ürün kategorisi var mı ilgilendiğiniz?",
+      "Aktif kampanyalarımız hakkında bilgi vereyim. Hangi ürün grubunda indirim arıyorsunuz?",
+      "Güncel kampanyalarımızı kontrol edeyim. Belirli bir alan mı ilginizi çekiyor?"
+    ],
+    "kupon_kullanimi": [
+      "Kupon kodunuzu paylaşırsanız geçerliliğini kontrol edebilirim.",
+      "Elinizdeki kupon kodunu iletirseniz neden çalışmadığını araştırabilirim.",
+      "Kupon kullanımıyla ilgili detaylı bilgi vereyim. Kodunuz elinizde mi?"
+    ]
+  },
+
+  "low_confidence": [
+    "Talebinizi tam olarak anlayamadım. Biraz daha detay verebilir misiniz?",
+    "Sorununuzu daha iyi anlamak istiyorum. Konuyu biraz daha açabilir misiniz?",
+    "Tam olarak hangi konuda yardıma ihtiyacınız olduğunu anlayamadım. Biraz daha açıklar mısınız?",
+    "İsteğinizi doğru anlayıp yönlendirebilmem için biraz daha bilgi paylaşmanız faydalı olacaktır."
+  ],
+
+  "comment_acknowledgments": [
+    "Ek bilginizi aldım, teşekkür ederim. Bunu da değerlendirerek size daha doğru bir yönlendirme yapayım.",
+    "Paylaştığınız detayı not aldım. Bu bilgiyle daha net bir çözüm sunabilirim.",
+    "Eklemeniz için teşekkürler, durumu buna göre yeniden değerlendiriyorum.",
+    "Bilgilendirmeniz için teşekkür ederim, konuyu bu doğrultuda ele alıyorum."
+  ],
+
+  "reset_messages": [
+    "Tabii, yeni bir konuyla başlayabiliriz. Size nasıl yardımcı olabilirim?",
+    "Elbette, sohbeti sıfırladım. Başka bir konuda destek almak ister misiniz?",
+    "Yeni bir konu açmak için hazırım. Sizi dinliyorum.",
+    "Sohbet baştan başlatıldı. Hangi konuda yardımcı olabilirim?"
+  ]
+}

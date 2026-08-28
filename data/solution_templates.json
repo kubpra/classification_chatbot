@@ -1,0 +1,305 @@
+{
+  "EKSIK_PARCA": {
+    "label": "Eksik Parça Bildirimi",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "eksik_parca_talep",
+        "label": "Eksik Parça Gönderimi Talep Et",
+        "desc": "Kutudan çıkmayan eksik parçanın/aksesuarın ücretsiz adresinize kargolanmasını sağlayın."
+      },
+      {
+        "id": "degisim_talebi",
+        "label": "Birebir Yenisiyle Değişim",
+        "desc": "Eksik parçalı ürünü geri gönderip sıfır ve tam kutu ürün temin edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "Ürünün Tamamını İade Et",
+        "desc": "Eksik ürün için anında ücretsiz iade kargo kodu oluşturun."
+      }
+    ]
+  },
+  "KULLANILMIS": {
+    "label": "Kullanılmış / Açılmış Ürün",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "degisim_talebi",
+        "label": "Kapalı Kutu Sıfır Ürünle Değiştir",
+        "desc": "Kullanılmış/açık ürünü ücretsiz iade edip sıfır mühürlü ürün talep edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "Anında İade ve Ücret İadesi",
+        "desc": "Ürünü ücretsiz geri gönderip ücretin tamamını kartınıza iade alın."
+      },
+      {
+        "id": "sikayet_ilet",
+        "label": "Kalite Kontrol Birimine İlet",
+        "desc": "Açık/kullanılmış ürün gönderimiyle ilgili resmi inceleme başlatın."
+      }
+    ]
+  },
+  "KUSURLU_HASARLI": {
+    "label": "Hasarlı / Bozuk Ürün",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "degisim_talebi",
+        "label": "Kusursuz Yenisiyle Değiştir",
+        "desc": "Hasarlı ürünü iade kodumuzla gönderip sağlam sıfır ürün temin edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "Ücretsiz İade Başlat",
+        "desc": "Kusurlu ürün için anında ücretsiz kargo kodu alın."
+      },
+      {
+        "id": "ariza_bildir",
+        "label": "Teknik İnceleme / Servis Talebi",
+        "desc": "Yetkili teknik servis tarafından arıza tespiti ve onarım talep edin."
+      }
+    ]
+  },
+  "BEDEN_RENK_UYUMSUZ": {
+    "label": "Beden / Renk Uyumsuzluğu",
+    "color": "#059669",
+    "solutions": [
+      {
+        "id": "degisim_talebi",
+        "label": "Doğru Beden / Numara ile Değiştir",
+        "desc": "Uymayan bedeni ücretsiz kargo koduyla gönderip istediğiniz bedeni talep edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "İade Talebi Oluştur",
+        "desc": "Ürünü iade edip tutarın hesabınıza yatmasını sağlayın."
+      },
+      {
+        "id": "iade_kosullari",
+        "label": "Değişim Koşullarını İncele",
+        "desc": "Giyim ve ayakkabıda değişim süreleri ve kuralları hakkında bilgi alın."
+      }
+    ]
+  },
+  "YANLIS_URUN": {
+    "label": "Yanlış / Farklı Ürün Gönderimi",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "degisim_talebi",
+        "label": "Doğru Siparişi Talep Et",
+        "desc": "Yanlış gelen ürünü ücretsiz gönderip asıl siparişinizin acil çıkışını sağlayın."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "Hemen İade Et",
+        "desc": "Yanlış sipariş için iade kodunuzu anında oluşturun."
+      }
+    ]
+  },
+  "kargo_teslimat": {
+    "label": "Kargo ve Teslimat",
+    "color": "#0d9488",
+    "solutions": [
+      {
+        "id": "kargo_takip",
+        "label": "Kargo Takip Sorgulama",
+        "desc": "Sipariş numaranız ile kargonuzun güncel durumunu sorgulayın."
+      },
+      {
+        "id": "teslimat_suresi",
+        "label": "Tahmini Teslimat Süresi",
+        "desc": "Bölgenize göre kargonuzun tahmini varış süresini öğrenin."
+      },
+      {
+        "id": "adres_degisikligi",
+        "label": "Teslimat Adresi Güncelleme",
+        "desc": "Kargonuz henüz dağıtıma çıkmadıysa adresinizi güncelleyebilirsiniz."
+      },
+      {
+        "id": "kargo_firma_iletisim",
+        "label": "Kargo Firmasıyla İletişim",
+        "desc": "Kargo firmasının destek hattına yönlendirilmenizi sağlayabiliriz."
+      }
+    ]
+  },
+  "kusurlu_urun": {
+    "label": "Kusurlu / Hasarlı Ürün",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "degisim_talebi",
+        "label": "Birebir Yenisiyle Değişim",
+        "desc": "Sorunlu ürünü geri gönderip sıfır sağlam ürün talep edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "İade Talebi Oluştur",
+        "desc": "Kusurlu ürün için ücretsiz iade kargo kodu oluşturun."
+      },
+      {
+        "id": "ariza_bildir",
+        "label": "Arıza ve Hasar Bildirimi",
+        "desc": "Teknik inceleme ve hasar tutanağı için kayıt açın."
+      }
+    ]
+  },
+  "sikayet_ariza": {
+    "label": "Şikayet ve Arıza",
+    "color": "#e11d48",
+    "solutions": [
+      {
+        "id": "ariza_bildir",
+        "label": "Arıza Bildirimi",
+        "desc": "Arızalı ürününüz için teknik destek talebi oluşturabilirsiniz."
+      },
+      {
+        "id": "degisim_talebi",
+        "label": "Birebir Yenisiyle Değişim",
+        "desc": "Arızalı ürünü iade koduyla gönderip sıfırını temin edin."
+      },
+      {
+        "id": "iade_baslat",
+        "label": "İade Talebi Oluştur",
+        "desc": "Ücretsiz iade kargo kodu oluşturun."
+      },
+      {
+        "id": "sikayet_ilet",
+        "label": "Şikayeti Üst Birime İlet",
+        "desc": "Şikayetinizin ilgili birime resmi olarak iletilmesini sağlayın."
+      }
+    ]
+  },
+  "iade_iptal": {
+    "label": "İade ve İptal",
+    "color": "#059669",
+    "solutions": [
+      {
+        "id": "iade_baslat",
+        "label": "İade Talebi Oluştur",
+        "desc": "Sipariş numaranız ile iade sürecini başlatabilirsiniz."
+      },
+      {
+        "id": "degisim_talebi",
+        "label": "Ürün Değişimi",
+        "desc": "Beden, renk veya model değişimi talebi oluşturabilirsiniz."
+      },
+      {
+        "id": "siparis_iptal",
+        "label": "Sipariş İptali",
+        "desc": "Onay aşamasındaki siparişlerinizi iptal edebilirsiniz."
+      },
+      {
+        "id": "iade_kosullari",
+        "label": "İade Koşullarını İncele",
+        "desc": "İade politikamız ve koşulları hakkında bilgi alın."
+      }
+    ]
+  },
+  "odeme_fatura": {
+    "label": "Ödeme ve Fatura",
+    "color": "#d97706",
+    "solutions": [
+      {
+        "id": "fatura_duzenleme",
+        "label": "Fatura Düzenleme",
+        "desc": "Faturanızdaki hataları düzeltmek için bilgilerinizi iletebilirsiniz."
+      },
+      {
+        "id": "odeme_sorunu",
+        "label": "Ödeme Sorunu Bildir",
+        "desc": "Çift çekim, hatalı tutar veya ödeme hatalarını bildirebilirsiniz."
+      },
+      {
+        "id": "taksit_bilgi",
+        "label": "Taksit Seçenekleri",
+        "desc": "Mevcut taksit seçenekleri ve vade planları hakkında bilgi alın."
+      },
+      {
+        "id": "iade_tutari",
+        "label": "İade Tutarı Sorgulama",
+        "desc": "İade edilen ürün için geri ödeme durumunu sorgulayın."
+      }
+    ]
+  },
+  "hesap_uyelik": {
+    "label": "Hesap ve Üyelik",
+    "color": "#2563eb",
+    "solutions": [
+      {
+        "id": "sifre_sifirlama",
+        "label": "Şifre Sıfırlama",
+        "desc": "Kayıtlı e-posta adresinize şifre sıfırlama bağlantısı gönderin."
+      },
+      {
+        "id": "hesap_guncelleme",
+        "label": "Hesap Bilgilerini Güncelle",
+        "desc": "E-posta, telefon ve adres bilgilerinizi güncelleyin."
+      },
+      {
+        "id": "uyelik_yonetimi",
+        "label": "Üyelik Yönetimi",
+        "desc": "Üyelik durumu ve abonelik tercihlerinizi yönetin."
+      },
+      {
+        "id": "guvenlik_ayarlari",
+        "label": "Güvenlik Ayarları",
+        "desc": "İki adımlı doğrulama ve hesap güvenliği seçeneklerini yapılandırın."
+      }
+    ]
+  },
+  "kampanya_indirim": {
+    "label": "Kampanya ve İndirim",
+    "color": "#ea580c",
+    "solutions": [
+      {
+        "id": "aktif_kampanyalar",
+        "label": "Aktif Kampanyalar",
+        "desc": "Şu anda geçerli tüm indirim ve promosyonları listeleyin."
+      },
+      {
+        "id": "kupon_kullanimi",
+        "label": "Kupon Kodu Kullanımı",
+        "desc": "İndirim kuponunuzun geçerlilik ve kullanım şartlarını öğrenin."
+      },
+      {
+        "id": "puan_sadakat",
+        "label": "Puan ve Sadakat Programı",
+        "desc": "Biriken puanlarınızı ve kullanım detaylarını kontrol edin."
+      },
+      {
+        "id": "ozel_indirimler",
+        "label": "Özel İndirimler",
+        "desc": "Öğrenci, ilk sipariş ve kişiye özel fırsatları keşfedin."
+      }
+    ]
+  },
+  "urun_bilgi": {
+    "label": "Ürün Bilgisi",
+    "color": "#64748b",
+    "solutions": [
+      {
+        "id": "urun_detay",
+        "label": "Ürün Detayları",
+        "desc": "Ürünün teknik özellikleri, boyutları ve malzeme bilgisi."
+      },
+      {
+        "id": "stok_sorgula",
+        "label": "Stok Durumu Sorgula",
+        "desc": "Ürünün mevcut stok durumunu ve beklenen tedarik tarihini öğrenin."
+      },
+      {
+        "id": "fiyat_bilgisi",
+        "label": "Fiyat Bilgisi",
+        "desc": "Güncel fiyat, kampanyalı fiyat ve fiyat değişim geçmişi."
+      },
+      {
+        "id": "urun_karsilastirma",
+        "label": "Ürün Karşılaştırma",
+        "desc": "Benzer ürünleri özellik bazında karşılaştırarak karar verin."
+      }
+    ]
+  }
+}
