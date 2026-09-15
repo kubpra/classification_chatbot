@@ -118,15 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderBotMessage(data);
             }
         } catch (err) {
+            console.error('Fetch error:', err);
             removeTypingIndicator();
             renderBotMessage({
-                message: "Üzgünüm, bu konuyla ilgili şu an bir bilgim bulunmuyor. Size sipariş takibi, kargo teslimatı, iade/değişim, kampanya veya ürün bilgileri konularında yardımcı olabilirim.",
+                message: "Sunucuya bağlanılamadı. Lütfen terminalde `python app.py` komutunun çalıştığından emin olunuz.",
                 show_confidence: false,
-                solutions: [
-                    { id: "kargo_takip", label: "Kargo Takibi", desc: "Sipariş teslimat durumunu sorgulayın." },
-                    { id: "iade_baslat", label: "İade ve Değişim", desc: "Ücretsiz iade ve değişim başlatın." },
-                    { id: "ozel_indirimler", label: "Kampanyalar & Kuponlar", desc: "Aktif fırsat ve indirimleri görün." }
-                ]
+                solutions: []
             });
         } finally {
             setProcessingState(false);
@@ -164,19 +161,125 @@ document.addEventListener('DOMContentLoaded', () => {
         bubbleEl.innerHTML = formatMarkdown(data.message || '');
         contentEl.appendChild(bubbleEl);
 
-        // 2. Minimalist Confidence Tag (Rozet)
+        // 2. Minimalist Confidence Tag (Rozet) & Dağılım Tabı
         if (data.show_confidence && data.intent_label && data.confidence) {
-            const tagEl = document.createElement('div');
+            const badgeSection = document.createElement('div');
+            badgeSection.className = 'confidence-section';
+
+            const tagEl = document.createElement('button');
+            tagEl.type = 'button';
             tagEl.className = 'minimal-confidence-badge';
+            tagEl.setAttribute('aria-expanded', 'false');
+            tagEl.setAttribute('title', 'Tıklayarak diğer kategorilerdeki güven skorları dağılımını görün');
             const catColor = data.intent_color || 'var(--brand)';
+
+            // Güven rozetinde HER ZAMAN resmi kategori adı gösterilsin
+            let categoryName = data.intent_label;
+            if (data.category_scores && data.category_scores.length > 0) {
+                const topItem = data.category_scores.find(item => item.is_top);
+                if (topItem && topItem.label) {
+                    categoryName = topItem.label;
+                }
+            }
 
             tagEl.innerHTML = `
                 <span class="badge-dot" style="background: ${catColor}"></span>
-                <span class="badge-cat">${escapeHtml(data.intent_label)}</span>
+                <span class="badge-cat">${escapeHtml(categoryName)}</span>
                 <span class="badge-sep">•</span>
                 <span class="badge-score">%${data.confidence.toFixed(1)} Güven</span>
+                <svg class="badge-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
             `;
-            contentEl.appendChild(tagEl);
+            badgeSection.appendChild(tagEl);
+
+            // Kategori Güven Dağılımı Tabı
+            if (data.category_scores && data.category_scores.length > 0) {
+                const distTab = document.createElement('div');
+                distTab.className = 'confidence-dist-tab';
+                distTab.style.display = 'none';
+
+                // Tab Başlığı
+                const tabHeader = document.createElement('div');
+                tabHeader.className = 'dist-tab-header';
+                tabHeader.innerHTML = `
+                    <div class="dist-tab-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>Güven Skorları Dağılımı</span>
+                    </div>
+                    <button type="button" class="dist-tab-close" title="Kapat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                `;
+                distTab.appendChild(tabHeader);
+
+                // Kategori Satırları
+                const listEl = document.createElement('div');
+                listEl.className = 'dist-tab-list';
+
+                data.category_scores.forEach(item => {
+                    if (item.category === 'genel_sohbet') return;
+                    const rowEl = document.createElement('div');
+                    rowEl.className = `dist-row ${item.is_top ? 'is-top' : ''}`;
+                    const itemColor = item.color || 'var(--brand)';
+                    const scoreVal = typeof item.score === 'number' ? item.score.toFixed(1) : item.score;
+                    const barWidth = Math.min(100, Math.max(3, Number(item.score) || 0));
+
+                    rowEl.innerHTML = `
+                        <div class="dist-row-info">
+                            <div class="dist-cat-name">
+                                <span class="dist-cat-dot" style="background: ${itemColor}"></span>
+                                <span class="dist-cat-label">${escapeHtml(item.label)}</span>
+                                ${item.is_top ? '<span class="dist-active-pill">Seçilen</span>' : ''}
+                            </div>
+                            <span class="dist-score">%${scoreVal}</span>
+                        </div>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: ${barWidth}%; background: ${itemColor};"></div>
+                        </div>
+                    `;
+                    listEl.appendChild(rowEl);
+                });
+                distTab.appendChild(listEl);
+
+                // Minimal Açıklama / Footer
+                const footerEl = document.createElement('div');
+                footerEl.className = 'dist-tab-footer';
+                footerEl.textContent = 'BERT NLI anlamsal eşleşme skorları';
+                distTab.appendChild(footerEl);
+
+                badgeSection.appendChild(distTab);
+
+                // Rozet tıklama ile aç/kapa
+                tagEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = distTab.style.display !== 'none';
+                    distTab.style.display = isVisible ? 'none' : 'block';
+                    tagEl.classList.toggle('active', !isVisible);
+                    tagEl.setAttribute('aria-expanded', String(!isVisible));
+                    if (!isVisible) {
+                        scrollToBottom();
+                    }
+                });
+
+                // Kapat butonuna tıklama
+                const closeBtn = tabHeader.querySelector('.dist-tab-close');
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    distTab.style.display = 'none';
+                    tagEl.classList.remove('active');
+                    tagEl.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            contentEl.appendChild(badgeSection);
         }
 
         // 3. Inline Çözüm Kartları
@@ -297,9 +400,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 solutions: data.solutions || []
             });
         } catch (err) {
+            console.error('Solution click error:', err);
             removeTypingIndicator();
             renderBotMessage({
-                message: "Üzgünüm, bu konuyla ilgili şu an bir bilgim bulunmuyor. Size sipariş, kargo, iade veya ürün konularında yardımcı olabilirim.",
+                message: "Sunucuya bağlanılamadı. Lütfen terminalde `python app.py` komutunun çalıştığından emin olunuz.",
                 show_confidence: false,
                 solutions: []
             });
@@ -467,4 +571,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return cleanLines.join('');
     }
+
+    // Dışarı tıklandığında açık olan güven dağılım tablarını kapat
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.confidence-section')) {
+            document.querySelectorAll('.confidence-dist-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.querySelectorAll('.minimal-confidence-badge.active').forEach(badge => {
+                badge.classList.remove('active');
+                badge.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
 });

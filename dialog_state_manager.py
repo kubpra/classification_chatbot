@@ -31,13 +31,13 @@ def check_coupon(code):
 
 
 def is_valid_order_id(text):
-    """6 haneli sipariş numarası olup olmadığını kontrol eder."""
+    """6-10 haneli sipariş numarası olup olmadığını kontrol eder."""
     clean = text.strip()
     words = clean.split()
     if len(words) > 3:
         return None
 
-    match = re.search(r'\b(\d{6})\b', clean)
+    match = re.search(r'\b(\d{6,10})\b', clean)
     if match:
         return match.group(1)
 
@@ -64,9 +64,65 @@ def is_valid_coupon_code(text):
 
 
 # ---------------------------------------------------------------------------
-# Aksiyon Sonuçlandırıcı (Fotoğraf 1 Kompakt & Doğal Akış)
+# Aksiyon → Resmi Kategori Eşleme Tablosu
 # ---------------------------------------------------------------------------
-def execute_action(action_id, session_conv):
+ACTION_CATEGORY_MAP = {
+    # 1. Kargo & Teslimat
+    "kargo_takip": "kargo_teslimat",
+    "kargo_firma_iletisim": "kargo_teslimat",
+    "adres_degisikligi": "kargo_teslimat",
+    "teslimat_suresi": "kargo_teslimat",
+    "kurye_iletisim": "kargo_teslimat",
+
+    # 2. İade ve İptal
+    "iade_baslat": "iade_iptal",
+    "iade_olustur": "iade_iptal",
+    "degisim_talebi": "iade_iptal",
+    "degisim_baslat": "iade_iptal",
+    "siparis_iptal": "iade_iptal",
+    "iade_kosullari": "iade_iptal",
+    "iade_tutari": "iade_iptal",
+
+    # 3. Kusurlu / Hasarlı Ürün
+    "eksik_parca_talep": "kusurlu_urun",
+    "ariza_bildir": "kusurlu_urun",
+    "servis_randevu": "kusurlu_urun",
+    "sikayet_ilet": "kusurlu_urun",
+
+    # 4. Kampanya ve İndirim
+    "ozel_indirimler": "kampanya_indirim",
+    "kupon_kullanimi": "kampanya_indirim",
+    "kupon_dogrula": "kampanya_indirim",
+    "puan_sadakat": "kampanya_indirim",
+    "aktif_kampanyalar": "kampanya_indirim",
+
+    # 5. Ürün Bilgisi
+    "garanti_sorgula": "urun_bilgi",
+    "urun_detay": "urun_bilgi",
+    "stok_durumu": "urun_bilgi",
+
+    # 6. Ödeme ve Fatura
+    "fatura_duzenleme": "odeme_fatura",
+    "odeme_sorunu": "odeme_fatura",
+    "taksit_secenekleri": "odeme_fatura",
+    "odeme_iade_sorgula": "odeme_fatura",
+    "cift_cekim_iptal": "odeme_fatura",
+    "cift_cekim": "odeme_fatura",
+    "anlasmali_kartlar": "odeme_fatura",
+
+    # 7. Hesap ve Üyelik
+    "sifre_sifirlama": "hesap_uyelik",
+    "sifre_sifirla": "hesap_uyelik",
+    "hesap_guncelleme": "hesap_uyelik",
+    "uyelik_yonetimi": "hesap_uyelik",
+    "guvenlik_ayarlari": "hesap_uyelik",
+}
+
+
+# ---------------------------------------------------------------------------
+# Aksiyon Sonuçlandırıcı Gövdesi
+# ---------------------------------------------------------------------------
+def _execute_action_body(action_id, session_conv):
     slots = session_conv.get("slots", {})
     order_id = slots.get("order_id", "8520000")
     email = slots.get("email", "musteri@ornek.com")
@@ -515,6 +571,24 @@ def execute_action(action_id, session_conv):
             {"id": "ozel_indirimler", "label": "Özel Fırsatları İncele", "desc": "Tanımlı indirimlerinizi görün."},
         ],
     }
+
+
+def execute_action(action_id, session_conv):
+    """
+    Aksiyon gövdesini çalıştırır ve dönen yanıtın intent_label değerini
+    HER ZAMAN standart resmi müşteri hizmetleri kategori adına dönüştürür.
+    """
+    res = _execute_action_body(action_id, session_conv)
+    category = ACTION_CATEGORY_MAP.get(action_id, "kargo_teslimat")
+    from nli_classifier import get_intent_meta, format_category_distribution
+    meta = get_intent_meta(category)
+
+    res["intent_label"] = meta["label"]
+    res["intent_color"] = meta["color"]
+    res["intent_category"] = category
+    res["category_scores"] = format_category_distribution(category, res.get("confidence", 99.0))
+    return res
+
 
 
 # ---------------------------------------------------------------------------

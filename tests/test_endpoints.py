@@ -68,5 +68,26 @@ class ChatbotEndpointTests(unittest.TestCase):
         self.assertGreater(len(data["solutions"]), 0)
 
 
+    def test_category_scores_distribution(self):
+        """Güven skoru gösterilen yanıtlarda diğer kategorilerin dağılımı da dönmelidir."""
+        res = self.client.post("/api/chat", json={"text": "Kargom nerede kaldı?"})
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertTrue(data.get("show_confidence"))
+        self.assertIn("category_scores", data)
+        scores = data["category_scores"]
+        self.assertIsInstance(scores, list)
+        self.assertGreaterEqual(len(scores), 5)
+        # Birinci eleman is_top olmalı ve rozetteki güven skoru ile aynı olmalı
+        self.assertTrue(scores[0]["is_top"])
+        self.assertEqual(round(scores[0]["score"], 1), round(data["confidence"], 1))
+        # Diğer kategorilerin is_top değeri False olmalı
+        for item in scores[1:]:
+            self.assertFalse(item["is_top"])
+            self.assertIn("label", item)
+            self.assertIn("color", item)
+            self.assertIn("score", item)
+
+
 if __name__ == "__main__":
     unittest.main()

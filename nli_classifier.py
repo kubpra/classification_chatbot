@@ -167,3 +167,51 @@ INTENT_META = {
 
 def get_intent_meta(category):
     return INTENT_META.get(category, {"label": "Destek", "color": "#64748b"})
+
+
+def format_category_distribution(selected_cat, confidence, raw_scores=None):
+    """
+    Kategori güven skorları dağılımını arayüz için hazırlar.
+    Seçilen kategorinin skoru `confidence` ile tam uyumludur (is_top: True).
+    Diğer kategoriler BERT benzerlik skorlarına göre kalibre edilip yüksekten
+    düşüğe sıralanmış liste olarak döndürülür.
+    """
+    distribution = []
+    # Dağılımda yalnızca operasyonel iş alanları (domain kategorileri) yer alır;
+    # 'genel_sohbet' ve 'bilinmeyen' hariç tutulur.
+    main_cats = [c for c in INTENT_META.keys() if c not in ("bilinmeyen", "genel_sohbet")]
+
+    top_raw = 65.0
+    if raw_scores and isinstance(raw_scores, dict):
+        sim_values = [v for k, v in raw_scores.items() if k in main_cats]
+        if sim_values:
+            top_raw = max(sim_values)
+
+    conf_val = float(confidence) if confidence is not None else 85.0
+
+    for cat in main_cats:
+        meta = INTENT_META.get(cat, {"label": cat, "color": "#64748b"})
+        if cat == selected_cat:
+            score = round(conf_val, 1)
+            is_top = True
+        else:
+            if raw_scores and cat in raw_scores:
+                raw_val = float(raw_scores[cat])
+                ratio = max(0.0, raw_val / max(top_raw, 1.0))
+                calibrated = round(min(conf_val - 2.0, max(1.5, ratio * (conf_val * 0.55 + 8.0))), 1)
+                score = calibrated
+            else:
+                score = round(max(3.0, (conf_val * 0.15)), 1)
+            is_top = False
+
+        distribution.append({
+            "category": cat,
+            "label": meta["label"],
+            "color": meta["color"],
+            "score": score,
+            "is_top": is_top,
+        })
+
+    # is_top kategorisi en başta, diğerleri skora göre azalan sıralanır
+    distribution.sort(key=lambda x: (not x["is_top"], -x["score"]))
+    return distribution

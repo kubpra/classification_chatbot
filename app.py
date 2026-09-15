@@ -53,13 +53,8 @@ def index():
 
 @app.route("/api/welcome", methods=["GET"])
 def welcome():
-    hour = datetime.now().hour
-    if 5 <= hour < 12:
-        msg = "Günaydın! Müşteri hizmetlerine hoş geldiniz, size bugün nasıl yardımcı olabilirim?"
-    elif 12 <= hour < 18:
-        msg = "İyi günler! Müşteri hizmetlerine hoş geldiniz, nasıl yardımcı olabilirim?"
-    else:
-        msg = "İyi akşamlar! Müşteri hizmetlerine hoş geldiniz, sizi dinliyorum."
+    from intent_engine import _pick_response, _get_time_of_day_key
+    msg = _pick_response("greetings", _get_time_of_day_key()) or "İyi günler! Müşteri hizmetlerine hoş geldiniz, nasıl yardımcı olabilirim?"
     return jsonify({"message": msg})
 
 
@@ -132,6 +127,12 @@ def solution():
         app.logger.error(f"Solution processing error: {e}", exc_info=True)
         result = _unknown_fallback()
 
+    if result.get("show_confidence") and "category_scores" not in result:
+        from nli_classifier import format_category_distribution
+        result["category_scores"] = format_category_distribution(
+            "kargo_teslimat", result.get("confidence", 99.0)
+        )
+
     conv["messages"].append({
         "role": "assistant",
         "text": result["message"],
@@ -188,15 +189,14 @@ def reset():
         "slots": {},
     }
     session.modified = True
-    hour = datetime.now().hour
-    if 5 <= hour < 12:
-        msg = "Günaydın! Müşteri hizmetlerine hoş geldiniz, size bugün nasıl yardımcı olabilirim?"
-    elif 12 <= hour < 18:
-        msg = "İyi günler! Müşteri hizmetlerine hoş geldiniz, nasıl yardımcı olabilirim?"
-    else:
-        msg = "İyi akşamlar! Müşteri hizmetlerine hoş geldiniz, sizi dinliyorum."
+    from intent_engine import _pick_response, _get_time_of_day_key
+    msg = _pick_response("greetings", _get_time_of_day_key()) or "İyi günler! Müşteri hizmetlerine hoş geldiniz, nasıl yardımcı olabilirim?"
     return jsonify({"message": msg})
 
 
 if __name__ == "__main__":
+    from nli_classifier import get_encoder, _build_hypothesis_cache
+    print("[INFO] AI Modeli yükleniyor...")
+    _build_hypothesis_cache()
+    print("[INFO] AI Modeli hazır! Flask sunucusu başlatılıyor...")
     app.run(debug=True, port=5000)

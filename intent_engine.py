@@ -14,8 +14,9 @@ import json
 import os
 import random
 import re
+from datetime import datetime
 
-from nli_classifier import classify_intent_nli, get_intent_meta
+from nli_classifier import classify_intent_nli, get_intent_meta, format_category_distribution
 from problem_slot_extractor import extract_problem_type
 from dialog_state_manager import DialogStateMachine, set_dialog_state
 
@@ -84,13 +85,43 @@ def _classify_social(text):
     return None
 
 
+def _get_time_of_day_key(text=None):
+    """
+    Kullanıcı metninde veya sistem saatinde uygun zaman dilimini (morning/afternoon/evening) belirler.
+    """
+    if text:
+        t = text.lower().strip()
+        if "günaydın" in t or "gunaydin" in t:
+            return "morning"
+        elif "iyi akşamlar" in t or "iyi aksamlar" in t or "iyi geceler" in t:
+            return "evening"
+        elif "iyi günler" in t or "iyi gunler" in t:
+            return "afternoon"
+
+    hour = datetime.now().hour
+    if 5 <= hour < 12:
+        return "morning"
+    elif 12 <= hour < 18:
+        return "afternoon"
+    else:
+        return "evening"
+
+
 def _pick_response(pool_key, sub_key=None):
     pool = RESPONSE_POOLS.get(pool_key)
     if pool is None:
         return None
 
+    # Eğer selamlaşma havuzu sorgulanıyorsa ve sub_key verilmemişse anlık saate göre belirle
+    if pool_key == "greetings" and sub_key is None:
+        sub_key = _get_time_of_day_key()
+
     if sub_key and isinstance(pool, dict):
-        items = pool.get(sub_key, pool.get("default", []))
+        items = list(pool.get(sub_key, []))
+        if "default" in pool:
+            items.extend(pool["default"])
+        if not items:
+            items = pool.get("default", [])
     elif isinstance(pool, list):
         items = pool
     elif isinstance(pool, dict):
@@ -292,7 +323,8 @@ def process_message(text, conversation):
         if len(history) > 1:
             msg = "Tekrar merhaba! Size nasıl yardımcı olabilirim? Yaşadığınız durumu veya merak ettiğiniz konuyu dinliyorum."
         else:
-            msg = _pick_response("greetings") or "Merhaba! Size nasıl yardımcı olabilirim?"
+            time_key = _get_time_of_day_key(text)
+            msg = _pick_response("greetings", time_key) or "Merhaba! Size nasıl yardımcı olabilirim?"
         return {
             "message": msg,
             "intent_label": "Genel Sohbet",
@@ -325,6 +357,8 @@ def process_message(text, conversation):
     # ─── 2. Diyalog Durumu Kontrolü ──────────────────────────
     state_result = DialogStateMachine.process_turn(text, conversation)
     if state_result.get("handled"):
+        if state_result.get("show_confidence") and "category_scores" not in state_result:
+            state_result["category_scores"] = format_category_distribution("kargo_teslimat", state_result.get("confidence", 99.0))
         return state_result
 
     # ─── 3. Katman 2: Problem Tipi & Varlık Çıkarımı ──────────
@@ -352,49 +386,45 @@ def process_message(text, conversation):
     detail_query = problem_info.get("detail_query", {})
     query_type = detail_query.get("query_type")
     show_confidence = True
+    selected_cat = nli_cat
 
     if query_type in ["COUPON_EXPIRY", "COUPON_USAGE_LIMIT", "COUPON_COMBINE", "COUPON_MIN_BASKET"]:
-        intent_label = "Kampanya & Kupon Bilgisi"
-        intent_color = "#ea580c"
         confidence = 96.5
         show_confidence = True
+        selected_cat = "kampanya_indirim"
         solutions = [
             {"id": "kupon_kullanimi", "label": "Kupon Kodunu Doğrula", "desc": "Kuponunuzu kontrol edin."},
             {"id": "ozel_indirimler", "label": "Kişiye Özel Fırsatlar", "desc": "Hesabınıza tanımlı indirimleri görün."},
             {"id": "aktif_kampanyalar", "label": "Aktif Kampanyaları Gör", "desc": "Tüm indirimleri listeleyin."},
         ]
     elif query_type in ["REFUND_TIME", "RETURN_SHIPPING_FEE", "RETURN_DURATION"]:
-        intent_label = "İade & Geri Ödeme Bilgisi"
-        intent_color = "#059669"
         confidence = 96.0
         show_confidence = True
+        selected_cat = "iade_iptal"
         solutions = [
             {"id": "iade_baslat", "label": "İade Kargo Kodu Al", "desc": "Ücretsiz iade kodu oluşturun."},
             {"id": "iade_kosullari", "label": "İade Koşullarını İncele", "desc": "Tüm iade kurallarını görüntüleyin."},
         ]
     elif query_type == "SHIPPING_TIME_WINDOW":
-        intent_label = "Teslimat Bilgisi"
-        intent_color = "#0d9488"
         confidence = 95.0
         show_confidence = True
+        selected_cat = "kargo_teslimat"
         solutions = [
             {"id": "kargo_takip", "label": "Kargo Takip Sorgula", "desc": "Paket durumunu kontrol edin."},
             {"id": "kargo_firma_iletisim", "label": "Kuryeyi Doğrudan Ara", "desc": "Dağıtım kuryesine ulaşın."},
         ]
     elif query_type == "ORIGINAL_WARRANTY":
-        intent_label = "Garanti & Güvence"
-        intent_color = "#2563eb"
         confidence = 95.0
         show_confidence = True
+        selected_cat = "urun_bilgi"
         solutions = [
             {"id": "urun_detay", "label": "Ürün Özelliklerini İncele", "desc": "Teknik detayları görün."},
             {"id": "garanti_sorgula", "label": "Garanti Süresini Sorgula", "desc": "Cihaz garanti durumunu öğrenin."},
         ]
     elif nli_cat == "bilinmeyen":
-        intent_label = "Müşteri Hizmetleri"
-        intent_color = "#64748b"
         confidence = confidence
         show_confidence = False
+        selected_cat = "bilinmeyen"
         solutions = [
             {"id": "kargo_takip", "label": "Kargo Takibi", "desc": "Siparişinizin güncel teslimat durumunu sorgulayın."},
             {"id": "iade_baslat", "label": "İade ve Değişim", "desc": "Ücretsiz iade veya değişim süreci başlatın."},
@@ -403,12 +433,18 @@ def process_message(text, conversation):
     else:
         # Standart şablon butonları
         template = SOLUTION_TEMPLATES.get(template_key) or SOLUTION_TEMPLATES.get(nli_cat) or {}
-        meta = get_intent_meta(nli_cat)
-
-        intent_label = template.get("label", meta.get("label", "Müşteri Hizmetleri"))
-        intent_color = template.get("color", meta.get("color", "#64748b"))
         solutions = template.get("solutions", [])
         show_confidence = True
+        selected_cat = nli_cat
+
+    # Güven rozeti ve dağılım için HER ZAMAN resmi kategori adı kullanılır
+    meta = get_intent_meta(selected_cat)
+    intent_label = meta.get("label", "Müşteri Hizmetleri")
+    intent_color = meta.get("color", "#64748b")
+
+    category_scores = []
+    if show_confidence:
+        category_scores = format_category_distribution(selected_cat, confidence, _scores)
 
     return {
         "message": dynamic_msg,
@@ -417,6 +453,7 @@ def process_message(text, conversation):
         "confidence": confidence,
         "show_confidence": show_confidence,
         "solutions": solutions,
+        "category_scores": category_scores,
     }
 
 
